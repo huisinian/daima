@@ -1,0 +1,22 @@
+{
+  "description": "打开本目录即可；实际小程序代码在 dist/build/mp-weixin（需先 npm run build:mp-weixin）",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": false,
+    "minified": true,
+    "newFeature": true,
+    "bigPackageSizeSupport": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.16.2",
+  "appid": "touristappid",
+  "projectname": "医链智盾",
+  "miniprogramRoot": "dist/build/mp-weixin/",
+  "condition": {},
+  "editorSetting": {}
+}

@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Medical Referral Platform — legacy compatibility layer.
+   Business pages keep their existing class names; visual tokens come
+   exclusively from tokens.css and product-ui.css.
+   ========================================================================== */
+
+.glass,
+.med-card {
+  color: var(--med-ink);
+  background: var(--med-surface);
+  border: 1px solid var(--med-border-strong);
+  border-radius: var(--med-radius-card);
+  box-shadow: var(--med-shadow-card);
+}
+
+.med-card {
+  transition: border-color var(--med-motion-base) var(--med-ease-out), box-shadow var(--med-motion-base) var(--med-ease-out);
+}
+
+.med-card:hover {
+  border-color: rgba(13, 124, 112, 0.3);
+  box-shadow: var(--med-shadow-raised);
+}
+
+.page-shell,
+.staff-content > div,
+.patient-content > div {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.staff-content > div > h2,
+.staff-content > div > h3,
+.patient-content > div > h2,
+.patient-content > div > h3 {
+  margin: 0 0 6px;
+  color: var(--med-ink);
+  font-family: var(--med-font-display);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 750;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.staff-content > div > h2 + p,
+.staff-content > div > h3 + p,
+.patient-content > div > h2 + p,
+.patient-content > div > h3 + p {
+  max-width: 72ch;
+  margin: 8px 0 20px !important;
+  color: var(--med-ink-muted) !important;
+  line-height: 1.7;
+}
+
+.staff-content .el-card,
+.patient-content .el-card {
+  margin-top: 18px;
+  border-radius: var(--med-radius-card);
+  box-shadow: var(--med-shadow-card);
+}
+
+.staff-content .el-card__body,
+.patient-content .el-card__body {
+  padding: clamp(20px, 2.2vw, 28px);
+}
+
+.staff-content .el-form,
+.patient-content .el-form {
+  color: var(--med-ink);
+}
+
+.staff-content .el-form .el-input,
+.staff-content .el-form .el-select,
+.staff-content .el-form .el-textarea,
+.patient-content .el-form .el-input,
+.patient-content .el-form .el-select,
+.patient-content .el-form .el-textarea {
+  width: 100%;
+}
+
+.staff-content [style*="color:#909399"],
+.patient-content [style*="color:#909399"],
+.staff-content [style*="color: #909399"],
+.patient-content [style*="color: #909399"] {
+  color: var(--med-ink-muted) !important;
+}
+
+@media (max-width: 768px) {
+  .staff-content .el-card__body,
+  .patient-content .el-card__body {
+    padding: 18px 16px;
+  }
+  .staff-content .el-form-item:last-child .el-form-item__content,
+  .patient-content .el-form-item:last-child .el-form-item__content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .staff-content .el-form-item:last-child .el-button,
+  .patient-content .el-form-item:last-child .el-button {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  color: var(--med-ink);
+  font-family: var(--med-font-display);
+  font-size: var(--med-text-2xl);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.page-title .icon,
+.acc-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--med-on-accent);
+  background: var(--med-accent);
+  border-radius: var(--med-radius-control);
+}
+
+.med-btn {
+  border-radius: var(--med-radius-control);
+  font-weight: 650;
+}
+
+.med-btn-primary {
+  color: var(--med-on-accent);
+  background: var(--med-accent);
+}
+
+.med-input .el-input__wrapper {
+  border-radius: var(--med-radius-control);
+}
+
+.med-table .el-table,
+.med-dialog .el-dialog {
+  overflow: hidden;
+  border-radius: var(--med-radius-card);
+}
+
+.med-table .el-table th.el-table__cell {
+  font-weight: 700;
+}
+
+.med-dialog .el-dialog__header {
+  margin: 0;
+  padding: 20px 24px;
+  background: var(--med-surface-muted);
+  border-bottom: 1px solid var(--med-border);
+}
+
+.med-dialog .el-dialog__title {
+  color: var(--med-ink);
+  font-weight: 700;
+}
+
+.med-dialog .el-dialog__body {
+  padding: 24px;
+}

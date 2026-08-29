@@ -1,0 +1,11 @@
+.git
+.tools
+.pnpm-store
+**/node_modules
+**/dist
+**/target
+backend/data
+*.log
+.env
+.env.*
+!.env.production.example

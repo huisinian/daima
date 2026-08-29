@@ -1,0 +1,60 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  h2:
+    console:
+      enabled: false
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-mysql.sql
+      continue-on-error: false
+  redis:
+    host: ${REDIS_HOST}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD}
+    ssl: ${REDIS_SSL:false}
+    timeout: 3s
+
+knife4j:
+  enable: false
+
+demo:
+  data-enabled: false
+
+logging:
+  level:
+    root: INFO
+    com.referral: INFO
+    org.mybatis: WARN
+    java.sql: WARN
+
+storage:
+  provider: ${STORAGE_PROVIDER:minio}
+  endpoint: ${STORAGE_ENDPOINT}
+  bucket: ${STORAGE_BUCKET}
+  access-key: ${STORAGE_ACCESS_KEY}
+  secret-key: ${STORAGE_SECRET_KEY}
+  encryption-enabled: true
+
+auth:
+  session-store: redis
+
+wechat:
+  app-id: ${WECHAT_APP_ID:}
+  app-secret: ${WECHAT_APP_SECRET:}
+  mock-enabled: ${WECHAT_MOCK_ENABLED:true}
+
+blockchain:
+  enabled: ${BLOCKCHAIN_ENABLED:false}
+  adapter: ${BLOCKCHAIN_ADAPTER:mock}
+  group-id: ${FISCO_GROUP_ID:1}
+  config-file: ${FISCO_CONFIG_FILE:}
+
+vault:
+  address: ${VAULT_ADDR:http://vault:8200}
+  enabled: ${VAULT_ENABLED:false}
+  secret-path: ${VAULT_SECRET_PATH:secret/medical-referral}

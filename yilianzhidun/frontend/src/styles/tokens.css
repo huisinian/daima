@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Medical Referral Platform — Design Tokens
+   World: "Precision Clinical" (精密临床)
+   Operate-mode surface for hospital staff & patients.
+   Cool slate canvas, deep ink-navy shell, clinical teal accent,
+   hairline borders, layered soft elevation, restrained motion.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Canvas & surfaces */
+  --med-page: #f4f7f7;
+  --med-page-deep: #dce5eb;
+  --med-surface: #ffffff;
+  --med-surface-raised: #ffffff;
+  --med-surface-muted: #f2f6f8;
+  --med-surface-strong: #e2eaf0;
+  --med-surface-glass: rgba(255, 255, 255, 0.78);
+
+  /* Hairline borders */
+  --med-border: #d9e2e8;
+  --med-border-strong: #c3d0da;
+
+  /* Ink */
+  --med-ink: #172b36;
+  --med-ink-secondary: #526672;
+  --med-ink-muted: #6b7f89;
+  --med-ink-faint: #8698a5;
+
+  /* Brand accent — clinical teal */
+  --med-accent: #167d73;
+  --med-accent-hover: #0a6a61;
+  --med-accent-active: #07574f;
+  --med-accent-soft: rgba(13, 124, 112, 0.12);
+  --med-accent-softer: rgba(13, 124, 112, 0.07);
+  --med-on-accent: #ffffff;
+
+  /* AI / secondary signal — deep cyan */
+  --med-ai: #0e7490;
+  --med-ai-soft: rgba(14, 116, 144, 0.11);
+
+  /* Semantic states */
+  --med-success: #1f7a5c;
+  --med-success-soft: #e6f4ee;
+  --med-warning: #ad6f0d;
+  --med-warning-soft: #fdf2dc;
+  --med-danger: #c43d3d;
+  --med-danger-soft: #fcecec;
+  --med-info: #33649b;
+  --med-info-soft: #eaf1f9;
+
+  /* Dark shell (sidebar / brand panels) */
+  --med-shell: #081c28;
+  --med-shell-2: #0c2a3a;
+  --med-shell-ink: #e9f3f7;
+  --med-shell-muted: #9db4c0;
+  --med-shell-line: rgba(233, 243, 247, 0.12);
+  --med-shell-glow: rgba(67, 198, 176, 0.22);
+  --med-shell-active: rgba(67, 198, 176, 0.18);
+
+  /* Typography */
+  --med-font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --med-font-display: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --med-font-data: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --med-text-xs: 12px;
+  --med-text-sm: 13px;
+  --med-text-md: 14px;
+  --med-text-lg: 16px;
+  --med-text-xl: 18px;
+  --med-text-2xl: 22px;
+  --med-text-3xl: 28px;
+
+  /* Spacing */
+  --med-space-1: 4px;
+  --med-space-2: 8px;
+  --med-space-3: 12px;
+  --med-space-4: 16px;
+  --med-space-5: 20px;
+  --med-space-6: 24px;
+  --med-space-8: 32px;
+  --med-space-10: 40px;
+  --med-space-12: 48px;
+
+  /* Radius */
+  --med-radius-sm: 8px;
+  --med-radius-control: 10px;
+  --med-radius-card: 14px;
+  --med-radius-panel: 18px;
+  --med-radius-shell: 20px;
+
+  /* Elevation */
+  --med-shadow-card: 0 1px 2px rgba(13, 31, 43, 0.05), 0 10px 26px -14px rgba(13, 31, 43, 0.16);
+  --med-shadow-raised: 0 18px 44px -16px rgba(13, 31, 43, 0.22);
+  --med-shadow-shell: 0 30px 70px -22px rgba(8, 26, 36, 0.3);
+  --med-shadow-topbar: 0 1px 0 rgba(13, 31, 43, 0.04), 0 10px 28px -18px rgba(13, 31, 43, 0.18);
+  --med-shadow-sidebar: 12px 0 40px -24px rgba(4, 18, 28, 0.55);
+  --med-focus-ring: 0 0 0 3px rgba(13, 124, 112, 0.22);
+  --med-canvas-glow: radial-gradient(920px 480px at 100% -8%, rgba(13, 124, 112, 0.09), transparent 62%),
+    radial-gradient(700px 360px at -8% 108%, rgba(14, 116, 144, 0.06), transparent 58%);
+
+  /* Motion */
+  --med-motion-fast: 140ms;
+  --med-motion-base: 220ms;
+  --med-motion-slow: 340ms;
+  --med-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-index */
+  --med-z-base: 0;
+  --med-z-sticky: 20;
+  --med-z-header: 40;
+  --med-z-overlay: 100;
+  --med-z-modal: 200;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --med-motion-fast: 1ms;
+    --med-motion-base: 1ms;
+    --med-motion-slow: 1ms;
+  }
+}

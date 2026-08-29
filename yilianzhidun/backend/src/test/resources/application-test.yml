@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:security-test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: false
+  sql:
+    init:
+      mode: never
+
+jwt:
+  secret: test-only-jwt-secret-at-least-thirty-two-bytes
+auth:
+  session-store: memory
+
+cors:
+  allowed-origins: https://admin.test.example
+
+demo:
+  data-enabled: false
+referral:
+  timeout-enabled: false

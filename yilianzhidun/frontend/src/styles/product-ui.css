@@ -1,0 +1,570 @@
+/* ==========================================================================
+   Medical Referral Platform — Element Plus + product surface theming
+   Precision Clinical world. All colors come from tokens.css.
+   ========================================================================== */
+
+:root {
+  --el-color-primary: var(--med-accent);
+  --el-color-primary-dark-2: var(--med-accent-active);
+  --el-color-primary-light-3: #57a89e;
+  --el-color-primary-light-5: #8ac2ba;
+  --el-color-primary-light-7: #b7d9d4;
+  --el-color-primary-light-8: #d0e6e2;
+  --el-color-primary-light-9: #e8f3f1;
+  --el-color-success: var(--med-success);
+  --el-color-success-light-9: var(--med-success-soft);
+  --el-color-warning: var(--med-warning);
+  --el-color-warning-light-9: var(--med-warning-soft);
+  --el-color-danger: var(--med-danger);
+  --el-color-danger-light-9: var(--med-danger-soft);
+  --el-color-info: var(--med-info);
+  --el-color-info-light-9: var(--med-info-soft);
+  --el-bg-color: var(--med-surface);
+  --el-bg-color-page: var(--med-page);
+  --el-bg-color-overlay: var(--med-surface);
+  --el-text-color-primary: var(--med-ink);
+  --el-text-color-regular: var(--med-ink-secondary);
+  --el-text-color-secondary: var(--med-ink-muted);
+  --el-text-color-placeholder: var(--med-ink-faint);
+  --el-text-color-disabled: #9aaab6;
+  --el-border-color: var(--med-border-strong);
+  --el-border-color-light: var(--med-border);
+  --el-border-color-lighter: #e7edf1;
+  --el-border-color-extra-light: #edf2f5;
+  --el-fill-color-blank: var(--med-surface);
+  --el-fill-color-light: var(--med-surface-muted);
+  --el-fill-color-lighter: #eef3f6;
+  --el-fill-color-extra-light: #f4f7f9;
+  --el-border-radius-base: var(--med-radius-control);
+  --el-border-radius-small: var(--med-radius-sm);
+  --el-border-radius-round: 999px;
+  --el-font-family: var(--med-font-sans);
+  --el-font-size-base: var(--med-text-md);
+  --el-font-size-small: var(--med-text-sm);
+  --el-font-size-extra-small: var(--med-text-xs);
+  --el-box-shadow-light: var(--med-shadow-card);
+  --el-box-shadow: var(--med-shadow-raised);
+  --el-box-shadow-dark: var(--med-shadow-shell);
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--med-page);
+  color: var(--med-ink);
+  font-family: var(--med-font-sans);
+  font-size: var(--med-text-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-weight: 400;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+[role="button"],
+a,
+.el-button,
+.el-menu-item {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Focus rings — visible, on-brand, keyboard only */
+:focus-visible {
+  outline: 2px solid var(--med-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  color: var(--med-ink);
+  background: var(--med-accent-soft);
+}
+
+/* Browser surfaces */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b9c6ce;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #98a9b4;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* ---- Reusable primitives ---- */
+.med-surface {
+  border: 1px solid var(--med-border);
+  border-radius: var(--med-radius-card);
+  background: var(--med-surface);
+  box-shadow: var(--med-shadow-card);
+}
+
+.med-panel {
+  border-radius: var(--med-radius-panel);
+  background: var(--med-surface-raised);
+  box-shadow: var(--med-shadow-raised);
+}
+
+.med-data {
+  font-family: var(--med-font-data);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.med-muted {
+  color: var(--med-ink-muted);
+}
+
+.med-interactive {
+  min-height: 44px;
+  transition:
+    transform var(--med-motion-fast) var(--med-ease-out),
+    opacity var(--med-motion-fast) var(--med-ease-out),
+    background-color var(--med-motion-base) var(--med-ease-out),
+    box-shadow var(--med-motion-base) var(--med-ease-out);
+}
+
+.med-interactive:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.med-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--med-radius-control);
+  background: var(--med-surface-strong);
+}
+
+.med-skeleton::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  animation: med-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes med-skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ---- Buttons ---- */
+.el-button {
+  min-height: 40px;
+  border-radius: var(--med-radius-control);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    transform var(--med-motion-fast) var(--med-ease-out),
+    background-color var(--med-motion-base) var(--med-ease-out),
+    border-color var(--med-motion-base) var(--med-ease-out),
+    box-shadow var(--med-motion-base) var(--med-ease-out),
+    color var(--med-motion-base) var(--med-ease-out);
+}
+
+.el-button:hover {
+  transform: translateY(-1px);
+}
+
+.el-button:active {
+  transform: translateY(0);
+}
+
+.el-button:not(.el-button--primary):not(.el-button--danger):not(.el-button--warning):not(.el-button--success):not(.is-text):not(.is-link) {
+  --el-button-text-color: var(--med-ink-secondary);
+  --el-button-bg-color: var(--med-surface);
+  --el-button-border-color: var(--med-border-strong);
+  --el-button-hover-text-color: var(--med-accent-hover);
+  --el-button-hover-bg-color: var(--med-accent-softer);
+  --el-button-hover-border-color: var(--med-accent);
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--med-accent);
+  --el-button-border-color: var(--med-accent);
+  --el-button-hover-bg-color: var(--med-accent-hover);
+  --el-button-hover-border-color: var(--med-accent-hover);
+  --el-button-active-bg-color: var(--med-accent-active);
+  --el-button-active-border-color: var(--med-accent-active);
+  --el-button-text-color: var(--med-on-accent);
+  box-shadow: 0 8px 18px -8px rgba(13, 124, 112, 0.45);
+}
+
+.el-button--primary:hover {
+  box-shadow: 0 12px 22px -8px rgba(13, 124, 112, 0.55);
+}
+
+.el-button.is-text,
+.el-button.is-link {
+  font-weight: 600;
+}
+
+.el-button.is-text:hover,
+.el-button.is-link:hover {
+  color: var(--med-accent-hover);
+  background: var(--med-accent-softer);
+}
+
+/* ---- Inputs ---- */
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: var(--med-radius-control);
+  background: var(--med-surface);
+  box-shadow: 0 0 0 1px var(--med-border-strong) inset;
+  transition: box-shadow var(--med-motion-base) var(--med-ease-out), background var(--med-motion-base) var(--med-ease-out);
+}
+
+.el-input__wrapper:hover,
+.el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--med-accent) inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--med-accent) inset, var(--med-focus-ring);
+}
+
+.el-input__prefix,
+.el-input__suffix {
+  color: var(--med-ink-faint);
+}
+
+.el-input-number {
+  width: 100%;
+  max-width: 240px;
+}
+
+.el-input-number .el-input__wrapper {
+  padding-inline: 42px;
+}
+
+/* ---- Form ---- */
+.el-form-item {
+  margin-bottom: 22px;
+}
+
+.el-form-item__label {
+  min-height: 40px;
+  align-items: center;
+  font-size: var(--med-text-md);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--med-ink) !important;
+}
+
+.el-form-item__error {
+  padding-top: 5px;
+  color: var(--med-danger);
+  font-size: var(--med-text-xs);
+  font-weight: 500;
+}
+
+.el-input__inner,
+.el-textarea__inner,
+.el-select__selected-item {
+  color: var(--med-ink) !important;
+}
+
+.el-input__inner::placeholder,
+.el-textarea__inner::placeholder {
+  color: var(--med-ink-faint) !important;
+  opacity: 1;
+}
+
+/* ---- Card ---- */
+.el-card {
+  color: var(--med-ink);
+  border-color: var(--med-border-strong);
+  border-radius: var(--med-radius-card);
+  background: var(--med-surface);
+  box-shadow: var(--med-shadow-card);
+}
+
+.el-card__body {
+  color: var(--med-ink) !important;
+}
+
+/* ---- Dialog / Drawer ---- */
+.el-dialog,
+.el-drawer {
+  border: 1px solid var(--med-border);
+  border-radius: var(--med-radius-panel);
+  background: var(--med-surface);
+  box-shadow: var(--med-shadow-raised);
+  overflow: hidden;
+}
+
+.el-dialog__header,
+.el-drawer__header {
+  margin: 0;
+  padding: 20px 24px 16px;
+  color: var(--med-ink);
+  border-bottom: 1px solid var(--med-border);
+  background: var(--med-surface-muted);
+}
+
+.el-dialog__title,
+.el-drawer__title {
+  color: var(--med-ink);
+  font-size: var(--med-text-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.el-dialog__body,
+.el-drawer__body {
+  color: var(--med-ink-secondary);
+}
+
+.el-overlay {
+  backdrop-filter: blur(2px);
+}
+
+/* ---- Poppers / dropdowns ---- */
+.el-select-dropdown,
+.el-dropdown-menu,
+.el-picker-panel,
+.el-popper.is-light,
+.el-message-box {
+  color: var(--med-ink);
+  background: var(--med-surface);
+  border-color: var(--med-border);
+  box-shadow: var(--med-shadow-raised);
+}
+
+.el-select-dropdown__item,
+.el-dropdown-menu__item {
+  color: var(--med-ink-secondary);
+  border-radius: var(--med-radius-sm);
+}
+
+.el-select-dropdown__item.is-hovering,
+.el-dropdown-menu__item:not(.is-disabled):focus,
+.el-dropdown-menu__item:not(.is-disabled):hover {
+  color: var(--med-accent-hover);
+  background: var(--med-accent-softer);
+}
+
+.el-select-dropdown__item.is-selected {
+  color: var(--med-accent);
+  font-weight: 700;
+}
+
+/* ---- Table ---- */
+.el-table {
+  --el-table-bg-color: var(--med-surface);
+  --el-table-tr-bg-color: var(--med-surface);
+  --el-table-header-bg-color: var(--med-surface-muted);
+  --el-table-row-hover-bg-color: var(--med-accent-softer);
+  --el-table-border-color: var(--med-border);
+  --el-table-text-color: var(--med-ink-secondary);
+  --el-table-header-text-color: var(--med-ink);
+  --el-table-header-border-color: var(--med-border);
+  border-radius: var(--med-radius-card);
+  font-size: var(--med-text-md);
+}
+
+.el-table th.el-table__cell {
+  height: 50px;
+  font-size: var(--med-text-sm);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.el-table td.el-table__cell {
+  height: 52px;
+}
+
+.el-table__inner-wrapper::before {
+  display: none;
+}
+
+/* ---- Pagination ---- */
+.el-pagination {
+  --el-pagination-text-color: var(--med-ink-secondary);
+  --el-pagination-button-color: var(--med-ink-secondary);
+  --el-pagination-hover-color: var(--med-accent);
+  margin-top: 20px;
+}
+
+.el-pagination.is-background .el-pager li,
+.el-pagination.is-background .btn-prev,
+.el-pagination.is-background .btn-next {
+  border-radius: var(--med-radius-sm);
+}
+
+.el-pagination.is-background .el-pager li.is-active {
+  background: var(--med-accent);
+}
+
+/* ---- Tag ---- */
+.el-tag {
+  --el-tag-text-color: var(--med-accent-hover);
+  --el-tag-bg-color: var(--med-accent-softer);
+  --el-tag-border-color: rgba(13, 124, 112, 0.22);
+  border-radius: var(--med-radius-sm);
+  font-weight: 600;
+}
+
+/* ---- Message / MessageBox ---- */
+.el-message {
+  min-width: min(380px, calc(100vw - 32px));
+  color: var(--med-ink);
+  background: var(--med-surface);
+  border-color: var(--med-border-strong);
+  border-radius: var(--med-radius-card);
+  box-shadow: var(--med-shadow-raised);
+}
+
+.el-message-box {
+  border-radius: var(--med-radius-panel);
+}
+
+.el-message-box__title {
+  color: var(--med-ink);
+  font-weight: 700;
+}
+
+/* ---- Empty / Descriptions / Alert ---- */
+.el-empty__description p {
+  color: var(--med-ink-muted);
+}
+
+.el-descriptions {
+  --el-descriptions-table-border: 1px solid var(--med-border);
+}
+
+.el-descriptions__label.el-descriptions__cell.is-bordered-label {
+  color: var(--med-ink-secondary);
+  background: var(--med-surface-muted);
+  font-weight: 600;
+}
+
+.el-descriptions__content.el-descriptions__cell.is-bordered-content {
+  color: var(--med-ink);
+  background: var(--med-surface);
+}
+
+.el-alert {
+  border-radius: var(--med-radius-control);
+}
+
+/* ---- Tabs / Steps / Timeline / Progress / Radio / Checkbox ---- */
+.el-tabs__item {
+  font-weight: 600;
+  color: var(--med-ink-muted);
+}
+
+.el-tabs__item.is-active,
+.el-tabs__item:hover {
+  color: var(--med-accent);
+}
+
+.el-tabs__active-bar {
+  background: var(--med-accent);
+}
+
+.el-radio-button__inner {
+  border-radius: var(--med-radius-control);
+}
+
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background: var(--med-accent);
+  border-color: var(--med-accent);
+  box-shadow: -1px 0 0 0 var(--med-accent);
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background: var(--med-accent);
+  border-color: var(--med-accent);
+}
+
+.el-checkbox__input.is-checked + .el-checkbox__label {
+  color: var(--med-accent);
+}
+
+.el-progress-bar__inner {
+  background: var(--med-accent);
+}
+
+/* ---- Drawer body scroll ---- */
+.el-drawer__body {
+  padding: 24px;
+}
+
+@media (max-width: 768px) {
+  .el-form:not(.el-form--label-top) .el-form-item {
+    display: block;
+  }
+  .el-form:not(.el-form--label-top) .el-form-item__label {
+    width: auto !important;
+    height: auto;
+    min-height: 30px;
+    padding: 0 0 6px;
+    justify-content: flex-start;
+  }
+  .el-form:not(.el-form--label-top) .el-form-item__content {
+    margin-left: 0 !important;
+  }
+  .el-dialog {
+    width: calc(100vw - 28px) !important;
+    margin-top: 5vh !important;
+  }
+  .el-button + .el-button {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+
+  .med-skeleton::after {
+    display: none;
+  }
+}

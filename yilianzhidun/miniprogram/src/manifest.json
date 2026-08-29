@@ -1,0 +1,14 @@
+{
+  "name": "医链智盾",
+  "appid": "touristappid",
+  "description": "MedTrust Link 医疗全场景可信转诊平台",
+  "versionName": "0.4.0",
+  "versionCode": "400",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "touristappid",
+    "setting": { "urlCheck": false, "es6": true, "minified": true },
+    "usingComponents": true,
+    "permission": {}
+  }
+}

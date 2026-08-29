@@ -1,0 +1,19 @@
+/* Patient header — deep clinical shell, aligned with staff navigation. */
+body .patient-shell .patient-header{color:#e9f3f7;background:radial-gradient(620px 120px at 18% -20%,rgba(67,198,176,.18),transparent 66%),linear-gradient(110deg,#0c2a3a 0%,#081c28 64%,#06151f 100%);border-bottom-color:rgba(233,243,247,.12);box-shadow:0 14px 34px -26px rgba(2,15,23,.92);backdrop-filter:none;-webkit-backdrop-filter:none}
+body .patient-header .patient-brand{color:#f4fbfd}body .patient-header .patient-brand small{color:#9db4c0}
+body .patient-header .patient-mark{color:#061b24;background:linear-gradient(155deg,#7cd6c5,#43c6b0);border:1px solid rgba(211,255,246,.34);box-shadow:0 9px 20px -12px rgba(67,198,176,.9),inset 0 1px rgba(255,255,255,.28)}
+body .patient-header .patient-nav{background:rgba(255,255,255,.055);border-color:rgba(233,243,247,.12);box-shadow:inset 0 1px rgba(255,255,255,.035)}
+body .patient-header .patient-nav a{color:#b9cfd8}body .patient-header .patient-nav a .el-icon{color:#9fbac4}
+body .patient-header .patient-nav a:hover{color:#fff;background:rgba(255,255,255,.095);box-shadow:inset 0 0 0 1px rgba(255,255,255,.055)}
+body .patient-header .patient-nav a:hover .el-icon{color:#d8fff7}
+body .patient-header .patient-nav a.router-link-active{color:#fff;background:rgba(67,198,176,.18);box-shadow:inset 0 0 0 1px rgba(124,214,197,.2),0 7px 16px -13px rgba(67,198,176,.8)}
+body .patient-header .patient-nav a.router-link-active .el-icon{color:#7cd6c5}
+body .patient-header .patient-nav a:focus-visible,body .patient-header .account-button:focus-visible,body .patient-header .patient-brand:focus-visible{outline:2px solid #7cd6c5;outline-offset:3px}
+body .patient-header .patient-account .account-button{color:#d7e7ec;background:rgba(255,255,255,.065);border-color:rgba(233,243,247,.14);box-shadow:inset 0 1px rgba(255,255,255,.045)}
+body .patient-header .patient-account .account-button:hover{background:rgba(255,255,255,.11);border-color:rgba(124,214,197,.34);box-shadow:0 8px 18px -15px rgba(67,198,176,.85)}
+body .patient-header .patient-account .avatar{color:#061b24;background:linear-gradient(155deg,#7cd6c5,#43c6b0)}
+body .patient-header .patient-account .account-copy strong{color:#f4fbfd}
+body .patient-header .patient-account .account-copy small{color:#baf3e7;background:rgba(67,198,176,.15)}
+body .patient-header .patient-account .account-button>.el-icon{color:#a9c2cc}
+@media(max-width:900px){body .patient-header .patient-nav{scrollbar-color:rgba(124,214,197,.5) transparent}}
+@media(prefers-reduced-transparency:reduce){body .patient-header,body .patient-header .patient-nav,body .patient-header .patient-account .account-button{background-color:#081c28}}

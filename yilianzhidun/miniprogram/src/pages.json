@@ -1,0 +1,37 @@
+{
+  "pages": [
+    { "path": "pages/login/index", "style": { "navigationBarTitleText": "登录" } },
+    { "path": "pages/register/index", "style": { "navigationBarTitleText": "注册" } },
+    { "path": "pages/workbench/index", "style": { "navigationBarTitleText": "工作台" } },
+    { "path": "pages/care/home", "style": { "navigationBarTitleText": "医链急护", "navigationBarBackgroundColor": "#0c5f59", "navigationBarTextStyle": "white" } },
+    { "path": "pages/care/track", "style": { "navigationBarTitleText": "转诊进度" } },
+    { "path": "pages/care/health", "style": { "navigationBarTitleText": "健康档案" } },
+    { "path": "pages/care/upload", "style": { "navigationBarTitleText": "上传报告" } },
+    { "path": "pages/care/appoint", "style": { "navigationBarTitleText": "挂号预问诊" } },
+    { "path": "pages/care/voucher", "style": { "navigationBarTitleText": "转诊凭证" } },
+    { "path": "pages/tasks/index", "style": { "navigationBarTitleText": "待办" } },
+    { "path": "pages/messages/index", "style": { "navigationBarTitleText": "消息" } },
+    { "path": "pages/profile/index", "style": { "navigationBarTitleText": "我的" } },
+    { "path": "pages/referral/detail", "style": { "navigationBarTitleText": "转诊详情" } },
+    { "path": "pages/emergency/index", "style": { "navigationBarTitleText": "AI 急症分析", "navigationBarBackgroundColor": "#0c5f59", "navigationBarTextStyle": "white" } },
+    { "path": "pages/module/index", "style": { "navigationBarTitleText": "业务功能" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "医链智盾",
+    "navigationBarBackgroundColor": "#ecfaf6",
+    "backgroundColor": "#f3f7f7"
+  },
+  "tabBar": {
+    "color": "#74888e",
+    "selectedColor": "#087c6e",
+    "backgroundColor": "#fbfefd",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/workbench/index", "text": "工作台", "iconPath": "static/icons/home.png", "selectedIconPath": "static/icons/home-active.png" },
+      { "pagePath": "pages/tasks/index", "text": "待办", "iconPath": "static/icons/tasks.png", "selectedIconPath": "static/icons/tasks-active.png" },
+      { "pagePath": "pages/messages/index", "text": "消息", "iconPath": "static/icons/messages.png", "selectedIconPath": "static/icons/messages-active.png" },
+      { "pagePath": "pages/profile/index", "text": "我的", "iconPath": "static/icons/profile.png", "selectedIconPath": "static/icons/profile-active.png" }
+    ]
+  }
+}
